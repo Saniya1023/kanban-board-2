@@ -1,0 +1,84 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #325089;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 30px;
+
+  border-bottom: 1px solid #233453;
+}
+
+.navbar h1 {
+  font-size: 24px;
+}
+
+.navbar-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #635bff;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.navbar button:hover {
+  opacity: 0.9;
+}
+
+.board{
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.column{
+  background-color: #564ede;
+  width: 280px;
+  min-height: 350px;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Column header (title + delete button) */
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Delete button */
+.delete-btn {
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  font-size: 14px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #cc0000;
+}
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
