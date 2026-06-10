@@ -4,42 +4,65 @@ import Board from "./components/Board";
 import "./App.css";
 
 function App() {
-  const [columns, setColumn] = useState(() => {
-    const savedColumns = localStorage.getItem("kanban-columns");
-    return savedColumns ? JSON.parse(savedColumns) : [];
+  const [columns, setColumns] = useState(() => {
+    const saved = localStorage.getItem("kanban-columns");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  const [tasks, setTasks] = useState(() => {
+    const saved = localStorage.getItem("kanban-tasks");
+    return saved ? JSON.parse(saved) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem(
-      "kanban-columns",
-      JSON.stringify(columns)
-    );
+    localStorage.setItem("kanban-columns", JSON.stringify(columns));
   }, [columns]);
 
+  useEffect(() => {
+    localStorage.setItem("kanban-tasks", JSON.stringify(tasks));
+  }, [tasks]);
+
   function addColumn() {
-    const columnName = prompt("Enter name of column");
-
-    if (columnName === null || columnName.trim() === "") {
-      return;
-    }
-
-    setColumn([...columns, columnName.trim()]);
+    const name = prompt("Add name of column");
+    if (!name || !name.trim()) return;
+    setColumns([...columns, name.trim()]);
   }
 
-  //  DELETE column
   function deleteColumn(indexToDelete) {
-    const updatedColumns = columns.filter(
-      (_, index) => index !== indexToDelete
-    );
-
-    setColumn(updatedColumns);
+    const updatedColumns = columns.filter((_, i) => i !== indexToDelete);
+    const updatedTasks = tasks
+      .filter((task) => task.columnIndex !== indexToDelete)
+      .map((task) =>
+        task.columnIndex > indexToDelete
+          ? { ...task, columnIndex: task.columnIndex - 1 }
+          : task
+      );
+    setColumns(updatedColumns);
+    setTasks(updatedTasks);
   }
+
+  function addTask(columnIndex, taskData) {
+    const newTask = { id: Date.now(), columnIndex, ...taskData };
+    setTasks([...tasks, newTask]);
+  }
+
+  function deleteTask(taskId) {
+  setTasks(tasks.filter((task) => task.id !== taskId));
+}
 
   return (
     <>
       <Navbar addColumn={addColumn} />
-      <Board columns={columns} deleteColumn={deleteColumn} />
+      <Board
+        columns={columns}
+        tasks={tasks}
+        deleteColumn={deleteColumn}
+        addTask={addTask}
+        deleteTask={deleteTask}
+      />
     </>
+
+    
   );
 }
 
